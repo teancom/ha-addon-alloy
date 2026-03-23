@@ -17,6 +17,7 @@ boot: auto
 journald: true
 map:
   - addon_config:rw
+  - ssl:ro
 ports:
   12345/tcp: 12345
 ports_description:
