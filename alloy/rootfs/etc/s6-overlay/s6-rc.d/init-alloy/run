@@ -13,6 +13,7 @@ LOG_LEVEL=$(jq -r '.log_level // "info"' "${OPTIONS_FILE}")
 TLS_INSECURE=$(jq -r '.tls_insecure_skip_verify // false' "${OPTIONS_FILE}")
 TLS_SERVER_NAME=$(jq -r '.tls_server_name // ""' "${OPTIONS_FILE}")
 TLS_CA_FILE=$(jq -r '.tls_ca_file // ""' "${OPTIONS_FILE}")
+JOB_NAME=$(jq -r '.job_name // "haos"' "${OPTIONS_FILE}")
 ADDITIONAL_CONFIG=$(jq -r '.additional_config // ""' "${OPTIONS_FILE}")
 
 # Detect journal path
@@ -43,7 +44,7 @@ loki.source.journal "journal" {
   forward_to   = [loki.process.journal.receiver]
   relabel_rules = loki.relabel.journal.rules
   labels       = {
-    job = "systemd-journal",
+    job = "${JOB_NAME}",
   }
 }
 

@@ -26,10 +26,12 @@ watchdog: "http://[HOST]:[PORT:12345]/-/ready"
 options:
   loki_url: "http://localhost:3100/loki/api/v1/push"
   log_level: info
+  job_name: haos
   tls_insecure_skip_verify: false
 schema:
   loki_url: url
   log_level: "list(debug|info|warn|error)"
+  job_name: "str?"
   tls_insecure_skip_verify: "bool?"
   tls_server_name: "str?"
   tls_ca_file: "str?"
