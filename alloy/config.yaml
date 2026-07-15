@@ -1,5 +1,6 @@
 name: Grafana Alloy
-version: "1.2.0"
+# Version tracks upstream Alloy, add a letter for intra-version version bumps
+version: "1.17.1"
 slug: alloy
 description: >-
   Ship Home Assistant logs to Loki using Grafana Alloy.
